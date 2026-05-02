@@ -618,20 +618,13 @@ class Mapper:
 
         i2 = pe2 // self.CGRA_Y
         j2 = pe2 % self.CGRA_Y
-
-        # same row
-        if i1 == i2:
-            if (pe1 == pe2 + 1) or (pe1 == pe2 - 1):
-                return True
-            if abs(pe1 - pe2) == self.CGRA_Y - 1:
-                return True
-
-        # same col
-        if j1 == j2:
-            if (pe1 == pe2 + self.CGRA_Y) or (pe1 == pe2 - self.CGRA_Y):
-                return True
-            if abs(i1 - i2) == self.CGRA_X - 1:
-                return True
+        
+        row_diff = abs(i1 - i2)
+        col_diff = abs(j1 - j2)
+        
+        if (row_diff == 1 and col_diff == 0) or (row_diff == 0 and col_diff == 1):
+            return True
+        
         return False
 
     def getCycleDistance(self, cs: cycle, cd: cycle, II: interval):
